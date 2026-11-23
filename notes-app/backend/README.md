@@ -14,7 +14,9 @@ Express and MongoDB API for the Notes application.
    npm run dev
    ```
 
-The API listens on `http://localhost:3000` by default. Configure `FRONTEND_URL` to the frontend origin; multiple comma-separated origins are supported.
+The API listens on `http://localhost:3000` by default. Configure `FRONTEND_URL` to the frontend origin; multiple comma-separated origins are supported. Production accepts only configured origins. In development, localhost Vite origins are also allowed.
+
+For Render, set `FRONTEND_URL` to `https://notes-frontend-new.onrender.com`. Set `NODE_ENV=production`, `MONGO_URI`, `JWT_ACCESS_TOKEN`, and `JWT_REFRESH_TOKEN` in the backend service environment.
 
 ## Authentication
 

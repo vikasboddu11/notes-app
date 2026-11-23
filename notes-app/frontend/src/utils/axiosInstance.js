@@ -1,7 +1,7 @@
 import axios from "axios"
 
-const baseURL = (import.meta.env.VITE_API_URL || "http://localhost:3000/api")
-    .replace(/\/+$/, "")
+const configuredBaseURL = import.meta.env.VITE_API_URL || "http://localhost:3000/api"
+const baseURL = `${configuredBaseURL.replace(/\/+$/, "").replace(/(?:\/api)+$/i, "")}/api`
 
 const axiosInstance = axios.create({
     baseURL,

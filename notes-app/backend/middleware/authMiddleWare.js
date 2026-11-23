@@ -41,7 +41,10 @@ const protect = async (req, res, next) => {
         req.user = user
         return next()
     } catch (error) {
-        console.error("Authentication failed", error)
+        console.error("Authentication failed", {
+            name: error.name,
+            code: error.code
+        })
         return res.status(500).json({
             message: "Server error"
         })

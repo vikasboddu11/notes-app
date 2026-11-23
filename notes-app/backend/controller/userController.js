@@ -70,7 +70,10 @@ const sendAuthError = (res, error) => {
         return res.status(400).json({ message: "Invalid account details" })
     }
 
-    console.error("Authentication request failed", error)
+    console.error("Authentication request failed", {
+        name: error.name,
+        code: error.code
+    })
     return res.status(500).json({ message: "Server error" })
 }
 

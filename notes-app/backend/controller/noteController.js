@@ -9,7 +9,10 @@ const sendError = (res, error) => {
         return res.status(400).json({ message: "Invalid note data" })
     }
 
-    console.error("Note request failed", error)
+    console.error("Note request failed", {
+        name: error.name,
+        code: error.code
+    })
     return res.status(500).json({ message: "Server error" })
 }
 

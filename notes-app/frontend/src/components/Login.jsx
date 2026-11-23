@@ -24,7 +24,11 @@ function Login({setUser}) {
       setUser(user)
       navigate("/")
     } catch (error) {
-      setError(error.response?.data?.message || "Unable to sign in. Please try again.")
+      setError(
+        error.response?.data?.message ||
+        (import.meta.env.DEV && error.message) ||
+        "Unable to sign in. Please try again."
+      )
     } finally {
       setIsSubmitting(false)
     }

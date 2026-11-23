@@ -25,7 +25,11 @@ function Register({setUser}) {
         setUser(user)
         navigate("/")
       } catch (error) {
-        setError(error.response?.data?.message || "Unable to create your account. Please try again.")
+        setError(
+          error.response?.data?.message ||
+          (import.meta.env.DEV && error.message) ||
+          "Unable to create your account. Please try again."
+        )
       } finally {
         setIsSubmitting(false)
       }
